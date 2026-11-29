@@ -164,6 +164,17 @@ void main() {
     expect(mastery.every((m) => m.score == 100), isTrue);
   });
 
+  testWidgets('opened without arguments or a previous page, later goes to the shell',
+      (tester) async {
+    await tester.runAsync(h.open);
+    await pumpGapFillingApp(tester, h);
+    Get.offAllNamed(AppRoutes.diagnostic);
+    await settle(tester);
+    expect(Get.key.currentState!.canPop(), isFalse);
+    await tapText(tester, GapFillingStrings.later);
+    expect(Get.currentRoute, AppRoutes.shell);
+  });
+
   testWidgets('the dark theme shows the intro too', (tester) async {
     await open(tester, DiagnosticEntry.onboarding, theme: AppTheme.dark);
     expect(find.text(GapFillingStrings.introTitle), findsOneWidget);

@@ -8,6 +8,10 @@ Packs ship at the schema the app expects, `ContentDatabase.packSchemaVersion` (c
 
 **`PRAGMA user_version` is a hard rule.** `content.db` MUST have `PRAGMA user_version = 4`, equal to `pack_meta.schema_version` and `ContentDatabase.packSchemaVersion`. The app opens `content.db` read-only through drift (`ContentDatabase.readOnly`) and has no `onUpgrade`: when `user_version` differs, drift tries to create or upgrade the schema on a read-only file and opening fails. The pack builder must set it, and the development seed does. `test/dev_seed_contract_test.dart` asserts that the value matches both.
 
+## Release note
+
+Schema v4 makes every v3 pack outdated. A v4 pack (`PRAGMA user_version = 4`) must be published before an app version with v4 reaches students.
+
 ## Package layout
 
 ```
@@ -16,7 +20,9 @@ pdf/<subject_id>.pdf      one PDF per subject, the ministry file as is
 images/<file>.webp        images referenced from section bodies
 ```
 
-`images/` sits at the pack root and is flat: no subfolders. Every image is WebP with a maximum width of 1080 px. Expect 20-30 MB of images per grade. The manifest's zip `size` already includes the images, so the free-space check needs no separate figure.
+`images/` sits at the pack root and is flat: no subfolders. Every image is WebP with a maximum width of 1080 px.
+
+Image file rules: `images/<name>.webp`, lowercase, flat (no subfolders), name not starting with a dot. A pack that breaks any of these rules is rejected as a whole. Expect 20-30 MB of images per grade. The manifest's zip `size` already includes the images, so the free-space check needs no separate figure.
 
 ## Subject ids
 

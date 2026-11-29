@@ -122,7 +122,8 @@ class DiagnosticController extends GetxController {
 
   /// "Start studying" and "later" both end the diagnostic.
   void leave() {
-    if (entry == DiagnosticEntry.onboarding) {
+    final canGoBack = Get.key.currentState?.canPop() ?? false;
+    if (entry == DiagnosticEntry.onboarding || !canGoBack) {
       Get.offAllNamed(AppRoutes.shell);
     } else {
       Get.back<void>();
