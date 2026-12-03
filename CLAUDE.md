@@ -49,6 +49,7 @@ Work ONLY inside the features of your track. If a task needs a change in the oth
 - **Learning path on Home:** `gap_filling` exposes the "مسارك" widget. Home only places it.
 - **After the pack installs:** onboarding navigates to `/diagnostic`; when it finishes it navigates to `/shell`.
 - **Profile → diagnostic:** "retake the diagnostic" opens `/diagnostic`.
+- **`/diagnostic` arguments:** `DiagnosticArgs(entry: onboarding | profile)`. `onboarding` ends on `/shell`; `profile` goes back. Opened without arguments, or with no previous page, it ends on `/shell` so the student is never trapped.
 
 ## Databases
 - `content.db` — read-only, replaced as a whole file on pack update. Tables: `subjects`, `units`, `lessons`, `sections`, `key_terms`, `questions`, `book_solutions`, `chunks` (with `printed_page`, `pdf_page`) + `chunks_fts`, `prebuilt_answers`, `question_bank` + `question_bank_fts`, `skills`, `lesson_prerequisites`, `diagnostic_questions`, `pack_meta`.
